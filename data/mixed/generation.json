@@ -1,0 +1,28 @@
+{
+  "seed": 311,
+  "rows": 5116,
+  "columns": 241,
+  "events": 255,
+  "rate": 0.04984362783424551,
+  "max_underreport": 0.09,
+  "scenario": "mixed",
+  "voltage_drop_range": [
+    0.05,
+    0.08
+  ],
+  "median_loss_rate_increase": 0.07651282000590623,
+  "by_split": {
+    "test": {
+      "size": 768,
+      "sum": 38
+    },
+    "train": {
+      "size": 3581,
+      "sum": 179
+    },
+    "validation": {
+      "size": 767,
+      "sum": 38
+    }
+  }
+}
