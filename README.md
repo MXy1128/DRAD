@@ -15,13 +15,31 @@ This repository contains the DRAD model, the Grid 1 reference annotations, and t
 
 ## Data
 
-**Grid 1.** The upstream observations come from the [Grid Loss Prediction Dataset on Kaggle](https://www.kaggle.com/datasets/trnderenergikraft/grid-loss-time-series-dataset), published by TrønderEnergi Kraft AS. The annotation table contains 16,767 observations and 2,508 flagged points (14.96%). The labels are retrospective reference annotations. The study did not have independently verified utility incident records for these timestamps. The table provides time stamps and labels for inspection and does not supply the legacy engineered feature matrix. That matrix is required to reproduce the historical Grid 1 input configuration.
+**Grid 1.** The annotation table provides timestamps, chronological split membership, and retrospective reference labels for 16,767 observations, including 2,508 flagged points (14.96%). Reproducing the historical Grid 1 configuration additionally requires the legacy engineered feature matrix. The upstream observations were published by TrønderEnergi Kraft AS. [Grid Loss Prediction Dataset](https://www.kaggle.com/datasets/trnderenergikraft/grid-loss-time-series-dataset)
 
 | Split | Observations | Reference anomalies |
 |---|---:|---:|
 | Training | 10,060 | 1,076 |
 | Validation | 3,353 | 343 |
 | Test | 3,354 | 1,089 |
+
+### Grid 1 annotation and audit tools
+
+| Script | Purpose |
+|---|---|
+| `data/annotate_grid_loss.py` | Prepare review sheets with three-sigma, IQR, and temporal evidence. Reconcile independently completed sheets and calculate agreement when both sheets are available. |
+| `data/build_grid1_reference_dataset.py` | Join the released reference labels to the publisher's measurements by timestamp and export the split and feature-lineage records. |
+| `data/prepare_line_loss_data.py` | Produce exploratory weak labels and prepared observation tables from publisher files. |
+| `data/rebuild_grid1_archive_features.py` | Compare features against a locally supplied legacy engineered matrix. |
+| `experiments/audit_line_loss_label_evidence.py` | Audit screening overlap and compare archived detector and weak-label outputs when those local inputs are available. |
+
+The review workflow creates candidate evidence and blank label fields for human review. The released reference labels are the archived annotation table. Agreement statistics require two completed independent review sheets. The weak-label script generates a separate set of exploratory labels.
+
+To join the released reference labels to the publisher's source data:
+
+```bash
+python data/build_grid1_reference_dataset.py --train path/to/train.csv --test path/to/test.csv --annotations data/grid1_reference_labels.csv --output runs/grid1_reference
+```
 
 **Mixed simulation.** An IEEE 33-bus pandapower system was driven by load profiles derived from hourly source data. The intervention combines a 5–8% source-voltage reduction with 5.4–9% downstream metering underreporting at the same sampled observation. The event log determines the binary labels. The CSV contains 5,116 observations and 255 injected anomalies (4.98%). The chronological split sizes are 3,581, 767, and 768. After windowing within each grid and split, the test evaluation covers 741 scored positions, including 37 injected anomalies. The simulation measures detection under specified interventions. The upstream LineRCA generator and the project-specific preparation scripts are documented separately. [LineRCA](https://github.com/MXy1128/LineRCA)
 
